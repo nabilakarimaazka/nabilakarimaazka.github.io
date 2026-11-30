@@ -1,0 +1,34 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "catat-toko-web",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": [
+        "D:\\APTIKA 2025\\RIMA\\toko-app\\node_modules\\expo\\bin\\cli",
+        "start",
+        "D:\\APTIKA 2025\\RIMA\\toko-app",
+        "--web",
+        "--port",
+        "8081",
+        "--clear"
+      ],
+      "env": { "BROWSER": "none" },
+      "port": 8081
+    },
+    {
+      "name": "catat-toko-demo",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": [
+        "D:\\APTIKA 2025\\RIMA\\toko-app\\node_modules\\expo\\bin\\cli",
+        "start",
+        "D:\\APTIKA 2025\\RIMA\\toko-app",
+        "--web",
+        "--port",
+        "8082"
+      ],
+      "env": { "BROWSER": "none", "EXPO_PUBLIC_SUPABASE_URL": "", "EXPO_PUBLIC_SUPABASE_KEY": "" },
+      "port": 8082
+    }
+  ]
+}

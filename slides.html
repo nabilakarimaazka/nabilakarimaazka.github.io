@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio Slides</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Portfolio as a 16:9 slide deck, built from data.js. Open it and "Save as PDF" (links stay clickable), or add ?lang=id for Indonesian. -->
+<script>document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');</script>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+
+  :root { --bg: #ffffff; --surface: #f8fafc; --surface-2: #f1f5f9; --border: #e2e8f0; --text: #0f172a; --body: #334155; --muted: #64748b;
+          --accent: #1d4ed8; --accent-2: #0e7490; --good: #16a34a; --hero-a: #e7eefc; --hero-b: #f1f5f9;
+          --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+          --dark-a: color-mix(in srgb, var(--accent) 86%, #000); --dark-b: color-mix(in srgb, var(--accent-2) 78%, #000); }
+  :root[data-palette="coral"] { --accent: #e2553f; --accent-2: #6d5bb5; --hero-a: #fde8e3; --hero-b: #f1eff6; }
+  :root[data-palette="pink"]  { --accent: #db2777; --accent-2: #7c3aed; --hero-a: #fde7ef; --hero-b: #f3f0fa; }
+  :root[data-palette="brown"] { --accent: #9a5b2e; --accent-2: #b3722f; --hero-a: #f6e8da; --hero-b: #f7f2ec; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 400 16px/1.5 Inter, system-ui, sans-serif; color: var(--text); background: #cbd3e1; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4 { font-family: Poppins, Inter, sans-serif; letter-spacing: -.02em; }
+  svg { flex: none; }
+  [hidden] { display: none !important; }
+
+  /* ---------- On-screen toolbar (never printed) ---------- */
+  .toolbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center;
+             padding: 10px 16px; background: #0f172a; color: #e2e8f0; font-size: 13px; }
+  .toolbar strong { color: #fff; }
+  .toolbar .tb-lang a { padding: 3px 9px; border-radius: 6px; font-weight: 600; }
+  .toolbar .tb-lang a.on { background: #fff; color: #0f172a; }
+  .toolbar button { border: 0; border-radius: 999px; padding: 7px 16px; font: 600 13px Inter, sans-serif; background: var(--accent); color: #fff; cursor: pointer; }
+  .toolbar .tb-hint { opacity: .7; font-size: 12px; }
+
+  /* ---------- Slide frame (1280 x 720) ---------- */
+  .slide { width: 1280px; height: 720px; margin: 18px auto; position: relative; overflow: hidden; background: var(--bg); zoom: var(--z, 1);
+           display: flex; flex-direction: column; break-after: page; break-inside: avoid; box-shadow: 0 6px 28px rgba(15, 23, 42, .22); }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .slide { margin: 0; box-shadow: none; zoom: 1 !important; }
+    .slide:last-of-type { break-after: auto; }
+  }
+
+  /* content slides */
+  .content { padding: 46px 64px 0; }
+  .content::before { content: ""; position: absolute; right: -150px; top: -190px; width: 470px; height: 470px; border-radius: 50%;
+                     background: radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%); pointer-events: none; }
+  .content::after { content: ""; position: absolute; left: 0; top: 46px; width: 6px; height: 56px; border-radius: 0 6px 6px 0; background: linear-gradient(var(--accent), var(--accent-2)); }
+  .sh { position: relative; z-index: 1; }
+  .eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); }
+  .sh h2 { font-size: 36px; line-height: 1.15; font-weight: 700; margin-top: 4px; }
+  .sh .sub { margin-top: 8px; font-size: 17px; line-height: 1.45; color: var(--muted); max-width: 1020px; }
+  .sb { flex: 1 1 0; min-height: 0; margin: 20px 0 64px; position: relative; z-index: 1; display: grid; gap: 18px; }
+  .sf { position: absolute; left: 64px; right: 64px; bottom: 0; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); z-index: 2; background: var(--bg); }
+  .sf nav { display: flex; gap: 18px; font-weight: 500; }
+  .sf nav a:hover, .sf .site { color: var(--accent); }
+  .sf .pg { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .sf .pg a { font-size: 16px; line-height: 1; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); color: var(--text); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; }
+  .chips, .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; padding: 4px 12px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border); white-space: nowrap; }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .chip:nth-child(3n+2) i { background: var(--accent-2); }
+  .chip:nth-child(3n) i { background: var(--good); }
+  .tag { font-size: 13px; font-weight: 500; padding: 3px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 99px; white-space: nowrap; }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-outline { border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); background: var(--bg); }
+  .fit { overflow: hidden; min-height: 0; }
+
+  /* ---------- Cover ---------- */
+  .cover { background: linear-gradient(135deg, var(--dark-a), var(--dark-b)); color: #fff; flex-direction: row; align-items: stretch; }
+  .cover::before { content: ""; position: absolute; left: -120px; bottom: -220px; width: 560px; height: 560px; border-radius: 50%; background: rgba(255, 255, 255, .06); }
+  .cover::after { content: ""; position: absolute; right: 270px; top: -160px; width: 380px; height: 380px; border-radius: 50%; background: rgba(255, 255, 255, .05); }
+  .cover-main { position: relative; z-index: 1; flex: 1; padding: 70px 40px 56px 76px; display: flex; flex-direction: column; justify-content: center; }
+  .cover .eyebrow { color: #a5f3fc; }
+  .cover h1 { font-size: 80px; line-height: 1.02; font-weight: 800; margin: 12px 0 12px; letter-spacing: -.035em; }
+  .cover .role { font: 600 27px Poppins, sans-serif; color: #a5f3fc; }
+  .cover .intro { font-size: 18px; line-height: 1.55; opacity: .88; max-width: 600px; margin-top: 16px; }
+  .pill { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; width: max-content; padding: 6px 16px; border-radius: 99px; background: rgba(255, 255, 255, .12); font-size: 14px; font-weight: 500; }
+  .pill .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, .25); }
+  .cover-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .cover-links a { display: inline-flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 99px; font-size: 15px; font-weight: 600; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .25); }
+  .cover-links a.main { background: #fff; color: var(--accent); border-color: #fff; font-size: 16px; }
+  .cover-links svg { width: 18px; height: 18px; }
+  .cover-photo { position: relative; z-index: 1; width: 430px; padding: 44px 64px 44px 0; }
+  .cover-photo .frame { position: relative; height: 100%; border-radius: 34px; overflow: hidden; border: 5px solid rgba(255, 255, 255, .9); box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+                        background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 50%, #fff), color-mix(in srgb, var(--accent-2) 50%, #fff)); display: grid; place-items: center; }
+  .cover-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+  .cover-photo .frame > span { font: 800 120px Poppins, sans-serif; color: rgba(255, 255, 255, .85); }
+  .kpi-float { position: absolute; left: -46px; display: flex; flex-direction: column; gap: 12px; bottom: 80px; z-index: 2; }
+  .kpi-float div { background: #fff; color: var(--text); border-radius: 16px; padding: 10px 18px; box-shadow: 0 10px 28px rgba(0, 0, 0, .25); min-width: 150px; }
+  .kpi-float b { display: block; font: 800 26px/1.1 Poppins, sans-serif; color: var(--accent); }
+  .kpi-float div:nth-child(2) b { color: var(--accent-2); }
+  .kpi-float span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+  /* ---------- About ---------- */
+  .about { grid-template-columns: 1.15fr 1fr; }
+  .about-l { display: grid; grid-template-rows: 1fr auto; gap: 18px; min-height: 0; }
+  .statement { padding: 28px 32px; border-radius: 22px; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .statement p { font: 600 1em/1.4 Poppins, sans-serif; letter-spacing: -.01em; }
+  .kpis { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px; }
+  .kpi { padding: 18px 24px; }
+  .kpi .v { font: 800 42px/1 Poppins, sans-serif; color: var(--accent); letter-spacing: -.03em; }
+  .kpi:nth-child(2) .v { color: var(--accent-2); }
+  .kpi .l { font-size: 14px; color: var(--muted); margin-top: 6px; font-weight: 500; }
+  .about-r { display: grid; grid-template-rows: auto 1fr; gap: 18px; min-height: 0; }
+  .stack { padding: 20px 24px; }
+  .stack .chips { margin-top: 12px; }
+  .how { padding: 18px 24px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .how-row { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
+  .how-row .n { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font: 700 15px Poppins, sans-serif; background: var(--accent-soft); color: var(--accent); }
+  .how-row h4 { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .how-row p { font-size: 13px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- Work overview ---------- */
+  .work { grid-auto-rows: minmax(0, 1fr); }
+  .work.c2 { grid-template-columns: 1fr 1fr; }
+  .work.c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .wcard { display: grid; grid-template-columns: 44% 1fr; overflow: hidden; transition: transform .15s; }
+  .work.c3 .wcard { grid-template-columns: 1fr; grid-template-rows: 46% 1fr; }
+  .wthumb { position: relative; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); overflow: hidden; }
+  .wthumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 14px; box-sizing: border-box; }
+  .wthumb .ph { position: absolute; inset: 0; display: grid; place-items: center; font: 700 22px Poppins, sans-serif; color: var(--accent); text-align: center; padding: 14px; }
+  .wnum { position: absolute; left: 12px; top: 12px; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font: 700 15px Poppins, sans-serif; background: #fff; color: var(--accent); box-shadow: 0 4px 12px rgba(15, 23, 42, .2); z-index: 1; }
+  .wbody { padding: 18px 22px; display: flex; flex-direction: column; min-height: 0; }
+  .wbody h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
+  .wbody small { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .wmetric { margin-top: auto; padding-top: 10px; }
+  .wmetric b { display: block; font: 800 28px/1.1 Poppins, sans-serif; color: var(--accent); letter-spacing: -.02em; }
+  .wmetric span { font-size: 13px; color: var(--muted); line-height: 1.35; display: block; margin-top: 2px; }
+  .wgo { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--accent); }
+
+  /* ---------- Project slide A (visual + numbers) ---------- */
+  .pa { grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: minmax(0, 1fr) auto; }
+  .shot { position: relative; border-radius: 22px; border: 1px solid var(--border); overflow: hidden; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); padding: 16px; min-height: 0; }
+  .shot img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; filter: drop-shadow(0 6px 18px rgba(15, 23, 42, .22)); }
+  .shot .ph { position: absolute; inset: 0; display: grid; place-items: center; font: 700 26px Poppins, sans-serif; color: var(--accent); text-align: center; padding: 30px; }
+  .metrics { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 14px; min-height: 0; }
+  .metric { padding: 12px 22px; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .metric b { font: 800 34px/1.1 Poppins, sans-serif; letter-spacing: -.02em; color: var(--accent); }
+  .metric:nth-child(2) b { color: var(--accent-2); }
+  .metric span { font-size: 13.5px; line-height: 1.35; color: var(--muted); margin-top: 4px; }
+  .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .links { display: flex; gap: 10px; }
+
+  /* ---------- Project slide B (story) ---------- */
+  .pb { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) auto; }
+  .story { padding: 22px 24px; display: flex; flex-direction: column; min-height: 0; position: relative; overflow: hidden; }
+  .story::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .story:nth-child(2)::before { background: linear-gradient(90deg, var(--accent-2), var(--good)); }
+  .story:nth-child(3) { background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
+  .story h4 { display: flex; align-items: center; gap: 10px; font: 700 13px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .story h4 i { font-style: normal; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font: 700 13px Poppins, sans-serif; background: var(--accent); color: #fff; letter-spacing: 0; }
+  .story p { font-size: 1em; line-height: 1.55; color: var(--body); flex: 1 1 0; min-height: 0; }
+
+  /* ---------- Experience ---------- */
+  .exp { grid-auto-rows: minmax(0, 1fr); }
+  .job { padding: 18px 26px 16px; display: grid; grid-template-columns: 64px 1fr; gap: 20px; min-height: 0; }
+  .job-logo { width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, .1); display: grid; place-items: center; overflow: hidden; position: relative; font: 700 18px Poppins, sans-serif; color: var(--accent); }
+  .job-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 7px; background: #fff; }
+  .job-main { display: flex; flex-direction: column; min-height: 0; }
+  .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .job-org { font-weight: 600; font-size: 15px; color: var(--accent); }
+  .job-when { font-size: 13.5px; color: var(--muted); white-space: nowrap; font-weight: 500; }
+  .job-role { display: flex; align-items: center; gap: 10px; margin: 2px 0 8px; }
+  .job-role h3 { font-size: 21px; font-weight: 600; line-height: 1.25; }
+  .badge { font-size: 12px; font-weight: 600; padding: 2px 11px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .job ul { list-style: none; display: grid; gap: .35em; flex: 1 1 0; min-height: 0; align-content: start; }
+  .job li { position: relative; padding-left: 18px; font-size: 1em; line-height: 1.42; color: var(--body); }
+  .job li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+  /* ---------- Skills ---------- */
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  .skill { padding: 20px 24px; display: flex; flex-direction: column; min-height: 0; }
+  .skill h4 { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; line-height: 1.25; }
+  .skill h4 i { font-style: normal; width: 38px; height: 38px; flex: none; border-radius: 11px; display: grid; place-items: center; font-size: 17px; background: var(--accent-soft); color: var(--accent); }
+  .skill small { font-size: 13px; color: var(--muted); margin: 5px 0 12px 50px; display: block; }
+  .skill .chips { gap: 7px; align-content: flex-start; }
+  .skill .chip { font-size: 13px; padding: 3px 11px; }
+  .open { background: linear-gradient(135deg, var(--dark-a), var(--dark-b)); color: #fff; border: 0; justify-content: center; }
+  .open h3 { font-size: 24px; line-height: 1.2; margin: 6px 0 8px; }
+  .open p { font-size: 14px; opacity: .88; line-height: 1.5; }
+  .open .eyebrow { color: #a5f3fc; }
+
+  /* ---------- Certificates ---------- */
+  .certs { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); }
+  .cert { padding: 20px 24px; display: grid; grid-template-columns: 62px 1fr; gap: 18px; align-items: start; min-height: 0; }
+  .cert-logo { width: 62px; height: 62px; border-radius: 16px; background: #fff; border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; color: var(--accent); }
+  .cert-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+  .cert-logo svg { width: 30px; height: 30px; }
+  .cert-main { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+  .cert h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
+  .cert small { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  .cert .tags { margin-top: 12px; }
+  .cert .view { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+  .cert .view svg { width: 15px; height: 15px; }
+
+  /* ---------- Contact / closing ---------- */
+  .contact { background: linear-gradient(135deg, var(--dark-a), var(--dark-b)); color: #fff; padding: 64px 80px; justify-content: center; }
+  .contact::before { content: ""; position: absolute; right: -140px; top: -180px; width: 520px; height: 520px; border-radius: 50%; background: rgba(255, 255, 255, .06); }
+  .contact::after { content: ""; position: absolute; left: -100px; bottom: -200px; width: 460px; height: 460px; border-radius: 50%; background: rgba(255, 255, 255, .05); }
+  .contact > * { position: relative; z-index: 1; }
+  .contact .eyebrow { color: #a5f3fc; }
+  .contact h2 { font-size: 66px; line-height: 1.05; font-weight: 800; margin: 10px 0 14px; letter-spacing: -.03em; }
+  .contact p { font-size: 19px; opacity: .88; max-width: 700px; }
+  .big-site { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 15px 30px; border-radius: 99px; background: #fff; color: var(--accent); font: 700 22px Poppins, sans-serif; width: max-content; }
+  .big-site svg { width: 24px; height: 24px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, auto); gap: 12px; margin-top: 22px; width: max-content; }
+  .contact-grid a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 99px; font-size: 16px; font-weight: 600; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .26); }
+  .contact-grid svg { width: 19px; height: 19px; }
+  .contact .back { position: absolute; left: 80px; bottom: 28px; font-size: 13px; opacity: .8; }
+  .contact .back a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .error { max-width: 640px; margin: 60px auto; padding: 20px; background: #b91c1c; color: #fff; border-radius: 12px; font-size: 15px; font-weight: 600; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="toolbar" id="toolbar"></div>
+<main id="deck"></main>
+
+<script>
+const DATA = window.PORTFOLIO;
+const $ = (s) => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+
+const UI = {
+  en: { portfolio: "Portfolio", about: "About me", atGlance: "At a glance", techStack: "Tech stack", howIWork: "How I work", selectedWork: "Selected work", openCase: "Open slide",
+        project: "Project", theStory: "The story", problem: "Problem", approach: "Approach", result: "Result", code: "View code", liveDemo: "Live demo", fullCase: "Full case study on the website",
+        career: "Career", experience: "Experience", experienceEdu: "Experience & education", toolkit: "Toolkit", skills: "Skills", credentials: "Credentials", certificates: "Certificates",
+        viewCredential: "View credential", more: "more", home: "Home", work: "Work", contact: "Contact",
+        contactEyebrow: "Let's talk", contactTitle: "Let's work together", thanks: "Thank you",
+        contactDesc: "I'm open to remote full-time and contract roles. I usually reply within 24 hours.", website: "Website", email: "Email",
+        openTitle: "Open to opportunities", backHome: "Back to the first slide", save: "Save as PDF",
+        hint: "In the print dialog choose “Save as PDF”, Margins “None”, and turn on “Background graphics”. Links stay clickable." },
+  id: { portfolio: "Portofolio", about: "Tentang saya", atGlance: "Sekilas", techStack: "Teknologi", howIWork: "Cara saya bekerja", selectedWork: "Karya pilihan", openCase: "Buka slide",
+        project: "Proyek", theStory: "Ceritanya", problem: "Masalah", approach: "Pendekatan", result: "Hasil", code: "Lihat kode", liveDemo: "Demo", fullCase: "Studi kasus lengkap di website",
+        career: "Karier", experience: "Pengalaman", experienceEdu: "Pengalaman & pendidikan", toolkit: "Perangkat", skills: "Keahlian", credentials: "Kredensial", certificates: "Sertifikat",
+        viewCredential: "Lihat sertifikat", more: "lainnya", home: "Beranda", work: "Karya", contact: "Kontak",
+        contactEyebrow: "Mari ngobrol", contactTitle: "Mari bekerja sama", thanks: "Terima kasih",
+        contactDesc: "Saya terbuka untuk posisi remote full-time maupun kontrak. Biasanya saya membalas dalam 24 jam.", website: "Website", email: "Email",
+        openTitle: "Terbuka untuk peluang baru", backHome: "Kembali ke slide pertama", save: "Simpan sebagai PDF",
+        hint: "Di dialog cetak pilih “Save as PDF”, Margin “None”, dan aktifkan “Background graphics”. Link tetap bisa diklik." },
+};
+const qLang = params.get("lang");
+const LANG = UI[qLang] ? qLang : ((DATA && DATA.defaultLanguage) === "id" ? "id" : "en");
+const L = (k) => UI[LANG][k] ?? UI.en[k] ?? k;
+// A value in data.js can be plain text or { en: "...", id: "..." }
+const t = (v) => (v && typeof v === "object" && !Array.isArray(v) && ("en" in v || "id" in v)) ? (v[LANG] ?? v.en ?? v.id) : v;
+const esc = (v) => String(t(v) ?? "").trim().replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const list = (v) => { v = t(v); return Array.isArray(v) ? v : []; };
+const initialsOf = (s) => String(t(s) || "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const short = (url) => String(url || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const pad2 = (n) => String(n).padStart(2, "0");
+const chunk = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; };
+
+// Shorten long case-study text for a slide: keep whole sentences while they fit the budget
+function brief(text, max) {
+  text = String(t(text) || "").replace(/\s+/g, " ").trim();
+  if (text.length <= max) return text;
+  let out = "";
+  for (const s of text.split(/(?<=[.!?])\s+/)) { if ((out + " " + s).trim().length > max) break; out = (out + " " + s).trim(); }
+  if (out.length >= max * 0.45) return out;
+  const cut = text.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:\-–—]$/, "") + "…";
+}
+
+const icon = {
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  in: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>',
+  gh: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>',
+};
+
+function contacts() {
+  const p = DATA.profile || {};
+  // No "website" in data.js? A <username>.github.io repo is served at that address, so derive it from the GitHub profile link.
+  const user = (String(p.github || "").match(/github\.com\/([^\/?#]+)/) || [])[1];
+  const site = p.website || (user ? `https://${user}.github.io` : "");
+  return {
+    site: site && { icon: icon.globe, text: short(site), href: site },
+    list: [
+      p.email && { icon: icon.mail, text: p.email, href: "mailto:" + p.email },
+      p.linkedin && { icon: icon.in, text: short(p.linkedin), href: p.linkedin },
+      p.github && { icon: icon.gh, text: short(p.github), href: p.github },
+    ].filter(Boolean),
+  };
+}
+
+// ---------- Slide plan ----------
+function buildPlan() {
+  const projects = list(DATA.projects), plan = [];
+  plan.push({ id: "cover", kind: "cover" }, { id: "about", kind: "about" });
+  if (projects.length) plan.push({ id: "work", kind: "work" });
+  projects.forEach((p, i) => { plan.push({ id: `p${i + 1}`, kind: "projA", i }); plan.push({ id: `p${i + 1}b`, kind: "projB", i }); });
+  chunk(list(DATA.experience), 2).forEach((c, k, all) => plan.push({ id: `exp${k + 1}`, kind: "exp", items: c, k, of: all.length }));
+  if (list(DATA.skills).length) plan.push({ id: "skills", kind: "skills" });
+  chunk(list(DATA.certificates), 4).forEach((c, k, all) => plan.push({ id: `cert${k + 1}`, kind: "cert", items: c, k, of: all.length }));
+  plan.push({ id: "contact", kind: "contact" });
+  return plan;
+}
+let PLAN = [];
+const idx = (id) => PLAN.findIndex(s => s.id === id);
+
+function footer(n) {
+  const c = contacts(), prev = PLAN[n - 2], next = PLAN[n];
+  const nav = [["cover", "home"], ["work", "work"], ["exp1", "experience"], ["skills", "skills"], ["cert1", "certificates"], ["contact", "contact"]]
+    .filter(([id]) => idx(id) >= 0).map(([id, k]) => `<a href="#${id}">${L(k)}</a>`).join("");
+  return `<footer class="sf"><span>${esc((DATA.profile || {}).name)} · ${L("portfolio")}</span><nav>${nav}</nav>
+    <span class="pg">${c.site ? `<a class="site" href="${esc(c.site.href)}">${esc(c.site.text)}</a>` : ""}
+      ${prev ? `<a href="#${prev.id}">‹</a>` : ""}<span>${n} / ${PLAN.length}</span>${next ? `<a href="#${next.id}">›</a>` : ""}</span></footer>`;
+}
+const content = (s, n, eyebrow, title, sub, body) => `
+  <section class="slide content" id="${s.id}">
+    <div class="sh"><div class="eyebrow">${eyebrow}</div><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</div>
+    ${body}
+    ${footer(n)}
+  </section>`;
+
+const shotHTML = (p, big) => p.image
+  ? `<img src="${esc(p.image)}" alt="${esc(p.title)}">`
+  : `<div class="ph">${esc(p.title)}</div>`;
+
+// ---------- Slide builders ----------
+function cover(s, n) {
+  const p = DATA.profile || {}, c = contacts(), kpis = list(DATA.heroKpis).slice(0, 2);
+  return `
+  <section class="slide cover" id="cover">
+    <div class="cover-main">
+      <div class="eyebrow">${L("portfolio")} · ${new Date().getFullYear()}</div>
+      <h1>${esc(p.name)}</h1>
+      <div class="role">${esc(p.role)}</div>
+      <p class="intro">${esc(brief(p.intro, 230))}</p>
+      ${t(p.status) ? `<div class="pill"><span class="dot"></span>${esc(p.status)}</div>` : ""}
+      <div class="cover-links">
+        ${c.site ? `<a class="main" href="${esc(c.site.href)}">${c.site.icon}${esc(c.site.text)} ↗</a>` : ""}
+        ${c.list.map(x => `<a href="${esc(x.href)}">${x.icon}${esc(x.text)}</a>`).join("")}
+      </div>
+    </div>
+    <div class="cover-photo"><div class="frame">
+      ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : `<span>${esc(p.initials || initialsOf(p.name))}</span>`}
+    </div>
+    ${kpis.length ? `<div class="kpi-float">${kpis.map(k => `<div><b>${esc(k.value)}</b><span>${esc(k.label)}</span></div>`).join("")}</div>` : ""}
+    </div>
+  </section>`;
+}
+
+function about(s, n) {
+  const p = DATA.profile || {}, kpis = list(DATA.heroKpis).slice(0, 2), why = list(DATA.why);
+  const tech = list(DATA.techStack).length ? list(DATA.techStack) : list(DATA.skills).flatMap(x => list(x.items).slice(0, 2)).slice(0, 10);
+  return content(s, n, L("about"), L("atGlance"), "", `
+    <div class="sb about">
+      <div class="about-l">
+        <div class="statement"><p class="fit" data-max="29" data-min="16" style="font-size:29px">${esc(p.intro)}</p></div>
+        ${kpis.length ? `<div class="kpis">${kpis.map(k => `<div class="card kpi"><div class="v">${esc(k.value)}</div><div class="l">${esc(k.label)}</div></div>`).join("")}</div>` : ""}
+      </div>
+      <div class="about-r">
+        <div class="card stack"><div class="eyebrow">${L("techStack")}</div><div class="chips">${tech.map(x => `<span class="chip"><i></i>${esc(x)}</span>`).join("")}</div></div>
+        ${why.length ? `<div class="card how fit" data-max="18" data-min="11"><div class="eyebrow">${L("howIWork")}</div>
+          ${why.map((w, i) => `<div class="how-row"><span class="n">${i + 1}</span><div><h4>${esc(w.title)}</h4><p>${esc(brief(w.text, 175))}</p></div></div>`).join("")}</div>` : ""}
+      </div>
+    </div>`);
+}
+
+function work(s, n) {
+  const projects = list(DATA.projects);
+  return content(s, n, L("portfolio"), L("selectedWork"), "", `
+    <div class="sb work ${projects.length > 4 ? "c3" : "c2"}">
+      ${projects.map((p, i) => { const m = list(p.impact)[0]; return `
+      <a class="card wcard" href="#p${i + 1}">
+        <div class="wthumb"><span class="wnum">${pad2(i + 1)}</span>${p.image ? `<img src="${esc(p.image)}" alt="">` : `<div class="ph">${esc(p.category)}</div>`}</div>
+        <div class="wbody"><h3>${esc(p.title)}</h3><small>${esc([t(p.category), t(p.date)].filter(Boolean).join(" · "))}</small>
+          ${m ? `<div class="wmetric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>` : ""}
+          <div class="wgo">${L("openCase")} →</div></div>
+      </a>`; }).join("")}
+    </div>`);
+}
+
+function projA(s, n) {
+  const p = list(DATA.projects)[s.i], impact = list(p.impact).slice(0, 3);
+  return content(s, n, `${L("project")} ${pad2(s.i + 1)} · ${esc([t(p.category), t(p.date)].filter(Boolean).join(" · "))}`, esc(p.title), esc(brief(p.summary, 250)), `
+    <div class="sb pa">
+      <div class="shot">${shotHTML(p)}</div>
+      <div class="metrics">${impact.map(m => `<div class="card metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>
+      <div class="foot">
+        <div class="tags">${list(p.tags).slice(0, 7).map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>
+        <div class="links">
+          ${p.github ? `<a class="btn btn-primary" href="${esc(p.github)}">${icon.gh}${L("code")}</a>` : ""}
+          ${p.demo ? `<a class="btn btn-outline" href="${esc(p.demo)}">${icon.ext}${L("liveDemo")}</a>` : ""}
+          <a class="btn btn-outline" href="#p${s.i + 1}b">${L("theStory")} →</a>
+        </div>
+      </div>
+    </div>`);
+}
+
+function projB(s, n) {
+  const p = list(DATA.projects)[s.i], c = contacts();
+  const cols = [["problem", p.problem, 300], ["approach", p.approach, 400], ["result", p.result, 470]].filter(([, v]) => t(v));
+  return content(s, n, `${L("project")} ${pad2(s.i + 1)} · ${L("theStory")}`, esc(p.title), "", `
+    <div class="sb pb">
+      ${cols.map(([k, v, max], i) => `<div class="card story"><h4><i>${i + 1}</i>${L(k)}</h4><p class="fit" data-group="story" data-max="21" data-min="11.5" style="font-size:21px">${esc(brief(v, max))}</p></div>`).join("")}
+      <div class="foot">
+        ${c.site ? `<a class="btn btn-outline" href="${esc(c.site.href)}#projects">${icon.globe}${L("fullCase")} ↗</a>` : "<span></span>"}
+        <div class="links">
+          ${p.github ? `<a class="btn btn-primary" href="${esc(p.github)}">${icon.gh}${L("code")}</a>` : ""}
+          ${p.demo ? `<a class="btn btn-outline" href="${esc(p.demo)}">${icon.ext}${L("liveDemo")}</a>` : ""}
+          <a class="btn btn-outline" href="#p${s.i + 1}">← ${L("project")}</a>
+        </div>
+      </div>
+    </div>`);
+}
+
+function exp(s, n) {
+  const title = s.of > 1 && s.k === 0 ? L("experience") : (s.of > 1 ? L("experienceEdu") : L("experienceEdu"));
+  return content(s, n, L("career"), title, "", `
+    <div class="sb exp">
+      ${s.items.map(e => {
+        const [org, place] = String(t(e.org) || "").split("·").map(x => x.trim());
+        const pts = list(e.points).slice(0, 4).map(x => brief(x, 340));
+        return `
+        <div class="card job">
+          <div class="job-logo">${e.logo ? `<img src="${esc(e.logo)}" alt="">` : esc(initialsOf(org))}</div>
+          <div class="job-main">
+            <div class="job-top"><span class="job-org">${esc(org)}${place ? ` · ${esc(place)}` : ""}</span><span class="job-when">${esc(e.when)}</span></div>
+            <div class="job-role"><h3>${esc(e.role)}</h3>${t(e.type) ? `<span class="badge">${esc(e.type)}</span>` : ""}</div>
+            ${pts.length ? `<ul class="fit" data-max="15" data-min="11" style="font-size:15px">${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          </div>
+        </div>`; }).join("")}
+    </div>`);
+}
+
+function skills(s, n) {
+  const groups = list(DATA.skills), p = DATA.profile || {};
+  return content(s, n, L("toolkit"), L("skills"), "", `
+    <div class="sb skills">
+      ${groups.map(g => `<div class="card skill"><h4><i>${esc(g.icon)}</i>${esc(g.name)}</h4><small>${esc(g.note)}</small>
+        <div class="chips">${list(g.items).map(x => `<span class="chip"><i></i>${esc(x)}</span>`).join("")}</div></div>`).join("")}
+      ${groups.length % 3 === 2 && t(p.status) ? `<div class="card skill open"><div class="eyebrow">${L("openTitle")}</div><h3>${esc(p.role)}</h3><p>${esc(p.status)}</p></div>` : ""}
+    </div>`);
+}
+
+function cert(s, n) {
+  const title = s.of > 1 ? `${L("certificates")} (${s.k + 1}/${s.of})` : L("certificates");
+  return content(s, n, L("credentials"), title, "", `
+    <div class="sb certs">
+      ${s.items.map(c => `
+      <div class="card cert">
+        <div class="cert-logo">${c.logo ? `<img src="${esc(c.logo)}" alt="">` : icon.award}</div>
+        <div class="cert-main"><h3>${esc(c.title)}</h3><small>${esc([t(c.issuer), t(c.date)].filter(Boolean).join(" · "))}</small>
+          ${list(c.skills).length ? `<div class="tags">${list(c.skills).slice(0, 3).map(x => `<span class="tag">${esc(x)}</span>`).join("")}${list(c.skills).length > 3 ? `<span class="tag">+${list(c.skills).length - 3} ${L("more")}</span>` : ""}</div>` : ""}
+          ${c.url ? `<a class="view" href="${esc(c.url)}">${L("viewCredential")} ${icon.ext}</a>` : ""}</div>
+      </div>`).join("")}
+    </div>`);
+}
+
+function contact(s, n) {
+  const c = contacts();
+  return `
+  <section class="slide contact" id="contact">
+    <div class="eyebrow">${L("contactEyebrow")}</div>
+    <h2>${L("contactTitle")}</h2>
+    <p>${L("contactDesc")}</p>
+    ${c.site ? `<a class="big-site" href="${esc(c.site.href)}">${c.site.icon}${esc(c.site.text)} ↗</a>` : ""}
+    <div class="contact-grid">${c.list.map(x => `<a href="${esc(x.href)}">${x.icon}${esc(x.text)}</a>`).join("")}</div>
+    <div class="back"><a href="#cover">‹ ${L("backHome")}</a> · ${L("thanks")}! · ${n} / ${PLAN.length}</div>
+  </section>`;
+}
+const BUILD = { cover, about, work, projA, projB, exp, skills, cert, contact };
+
+// Shrink text in fixed-height boxes until it fits
+function autoFit() {
+  document.querySelectorAll(".fit").forEach(el => {
+    let fs = parseFloat(el.dataset.max || 16); const min = parseFloat(el.dataset.min || 11);
+    el.style.fontSize = fs + "px";
+    while (el.scrollHeight > el.clientHeight + 1 && fs > min) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+  });
+  // elements that share a data-group get the same (smallest) size, so side-by-side cards look consistent
+  const groups = {};
+  document.querySelectorAll(".fit[data-group]").forEach(el => {
+    const key = el.dataset.group + "|" + (el.closest(".slide") || {}).id;
+    (groups[key] = groups[key] || []).push(el);
+  });
+  Object.values(groups).forEach(els => {
+    const fs = Math.min(...els.map(e => parseFloat(e.style.fontSize)));
+    els.forEach(e => { e.style.fontSize = fs + "px"; });
+  });
+}
+
+if (!DATA) {
+  $("#deck").innerHTML = '<div class="error">⚠ data.js tidak bisa dibaca. Cek koma atau tanda kutip yang hilang, dan tulis true/false dengan huruf kecil.</div>';
+} else {
+  document.documentElement.lang = LANG;
+  document.documentElement.dataset.palette = DATA.theme || "blue";
+  const name = t((DATA.profile || {}).name) || "";
+  document.title = `${L("portfolio")} — ${name}`;   // also the suggested file name when saving as PDF
+  PLAN = buildPlan();
+  $("#deck").innerHTML = PLAN.map((s, i) => BUILD[s.kind](s, i + 1)).join("");
+
+  const only = params.get("only");   // preview a single slide, e.g. ?only=p2b
+  if (only) document.head.insertAdjacentHTML("beforeend", `<style>.slide:not(#${CSS.escape(only)}) { display: none }</style>`);
+  if (params.has("bare")) $("#toolbar").remove();   // used for previews/screenshots
+  else $("#toolbar").innerHTML = `<strong>${esc(document.title)}</strong>
+    <span class="tb-lang"><a href="?lang=en" class="${LANG === "en" ? "on" : ""}">EN</a><a href="?lang=id" class="${LANG === "id" ? "on" : ""}">ID</a></span>
+    <button type="button" onclick="window.print()">⬇ ${L("save")}</button><span class="tb-hint">${L("hint")}</span>`;
+
+  // scale slides down on small screens (print always uses the full 1280 x 720)
+  const scale = () => document.documentElement.style.setProperty("--z", Math.min(1, (innerWidth - 32) / 1280));
+  addEventListener("resize", scale); scale();
+
+  const layout = () => autoFit();
+  document.querySelectorAll("img").forEach(img => img.addEventListener("load", layout));
+  addEventListener("beforeprint", layout);
+  layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+  // ?diag=1 lists any slide whose content does not fit (used to verify before exporting)
+  if (params.has("diag")) setTimeout(() => {
+    layout();
+    const rows = [...document.querySelectorAll(".slide")].map(sl => {
+      const bad = [...sl.querySelectorAll(".fit, .sb, .wbody, .metric, .story, .skill, .cert, .job, .statement, .how")]
+        .filter(el => el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2).map(el => el.className.split(" ")[0]);
+      return `${sl.id}: ${bad.length ? "OVERFLOW " + [...new Set(bad)].join(",") : "ok"}`;
+    });
+    document.body.insertAdjacentHTML("beforeend", `<pre id="diag">${rows.join(" | ")}</pre>`);
+  }, 3000);
+}
+</script>
+</body>
+</html>
